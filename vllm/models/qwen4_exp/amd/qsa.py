@@ -56,6 +56,8 @@ from vllm.v1.worker.workspace import (
 if TYPE_CHECKING:
     from vllm.v1.attention.ops.rocm_octave_rdna4.hip import HipOctave
 
+from vllm.utils.torch_utils import vllm_ops
+
 from ..common.qsa import Qwen4ExpQSAMetadata, Qwen4ExpQSAMetadataBuilder
 from ..common.qsa_indexer import QSAIndexerMetadata, qsa_kv_cache_dtype
 from . import model
@@ -776,7 +778,7 @@ class Qwen4ExpQSAAttention(Qwen3NextAttention, AttentionLayerBase):
         attn_output = qkv.new_empty(num_tokens, self.num_heads, self.head_dim)
         gate = torch.empty_like(attn_output)
         if current_platform.opaque_attention_op():
-            torch.ops.vllm.qwen4_exp_qsa_prepare_with_output(
+            vllm_ops.qwen4_exp_qsa_prepare_with_output(
                 hidden_states,
                 positions,
                 qkv,
@@ -814,7 +816,7 @@ class Qwen4ExpQSAAttention(Qwen3NextAttention, AttentionLayerBase):
         value = v.view(num_tokens, self.num_kv_heads, self.head_dim)
         attn_output = torch.empty_like(query)
         if current_platform.opaque_attention_op():
-            torch.ops.vllm.qwen4_exp_qsa_with_output(
+            vllm_ops.qwen4_exp_qsa_with_output(
                 hidden_states,
                 positions,
                 query,

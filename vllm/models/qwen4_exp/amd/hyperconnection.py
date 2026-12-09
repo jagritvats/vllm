@@ -35,7 +35,7 @@ from vllm.model_executor.layers.linear import (
 )
 from vllm.model_executor.layers.utils import rocm_unquantized_gemm_impl
 from vllm.model_executor.models.utils import maybe_prefix
-from vllm.utils.torch_utils import direct_register_custom_op
+from vllm.utils.torch_utils import direct_register_custom_op, vllm_ops
 
 from ..common.hyperconnection import (
     GroupedGemmaRMSNorm,
@@ -305,7 +305,7 @@ class GatedResidual(nn.Module):
                 self.input_mix_weight_down_block_inject, MergedColumnParallelLinear
             )
         ):
-            return torch.ops.vllm.qwen4_exp_hc_two_stage_combine_and_mix(
+            return vllm_ops.qwen4_exp_hc_two_stage_combine_and_mix(
                 hidden_states,
                 prev_block_output,
                 prev_injection,

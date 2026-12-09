@@ -1,6 +1,8 @@
 group: Entrypoints
 depends_on: 
   - image-build
+# Python frontend lane: steps that run tests/entrypoints or tests/tool_use pin
+# VLLM_USE_RUST_FRONTEND=0. The Rust frontend's lane is rust_frontend.yaml.
 steps:
 - label: ":nvidia: (H200) [Nightly] Initialized Snapshot E2E"
   key: initialized-snapshot-e2e
@@ -29,6 +31,8 @@ steps:
   automatic_shard: true
   timeout_in_minutes: 40
   working_dir: "/vllm-workspace/"
+  env:
+    VLLM_USE_RUST_FRONTEND: "0"
   source_file_dependencies:
   - vllm/entrypoints
   - vllm/snapshot/
@@ -58,6 +62,8 @@ steps:
   automatic_shard: true
   timeout_in_minutes: 60
   working_dir: "/vllm-workspace/"
+  env:
+    VLLM_USE_RUST_FRONTEND: "0"
   source_file_dependencies:
   - vllm/
   - "!vllm/distributed/kv_transfer/"
@@ -88,6 +94,8 @@ steps:
   device: h200_35gb
   timeout_in_minutes: 75
   working_dir: "/vllm-workspace/"
+  env:
+    VLLM_USE_RUST_FRONTEND: "0"
   source_file_dependencies:
   - vllm/
   - "!vllm/distributed/kv_transfer/"
@@ -117,6 +125,8 @@ steps:
   automatic_shard: true
   timeout_in_minutes: 68
   working_dir: "/vllm-workspace/"
+  env:
+    VLLM_USE_RUST_FRONTEND: "0"
   source_file_dependencies:
   - vllm/
   - "!vllm/distributed/kv_transfer/"
@@ -150,6 +160,8 @@ steps:
   automatic_shard: true
   timeout_in_minutes: 83
   working_dir: "/vllm-workspace/"
+  env:
+    VLLM_USE_RUST_FRONTEND: "0"
   source_file_dependencies:
   - vllm/
   - "!vllm/distributed/kv_transfer/"
@@ -173,6 +185,8 @@ steps:
   automatic_shard: true
   timeout_in_minutes: 50
   working_dir: "/vllm-workspace/"
+  env:
+    VLLM_USE_RUST_FRONTEND: "0"
   source_file_dependencies:
   - vllm/
   - "!vllm/distributed/kv_transfer/"
@@ -203,6 +217,8 @@ steps:
   automatic_shard: true
   timeout_in_minutes: 50
   working_dir: "/vllm-workspace/"
+  env:
+    VLLM_USE_RUST_FRONTEND: "0"
   source_file_dependencies:
   - vllm/
   - "!vllm/distributed/kv_transfer/"
@@ -225,6 +241,8 @@ steps:
   automatic_shard: true
   timeout_in_minutes: 45
   working_dir: "/vllm-workspace/"
+  env:
+    VLLM_USE_RUST_FRONTEND: "0"
   source_file_dependencies:
   - vllm/
   - "!vllm/distributed/kv_transfer/"
@@ -249,6 +267,8 @@ steps:
   automatic_shard: true
   timeout_in_minutes: 45
   working_dir: "/vllm-workspace/"
+  env:
+    VLLM_USE_RUST_FRONTEND: "0"
   source_file_dependencies:
   - vllm/
   - "!vllm/distributed/kv_transfer/"
@@ -272,6 +292,8 @@ steps:
   automatic_shard: true
   timeout_in_minutes: 75
   working_dir: "/vllm-workspace/"
+  env:
+    VLLM_USE_RUST_FRONTEND: "0"
   source_file_dependencies:
   - vllm/
   - "!vllm/distributed/kv_transfer/"
@@ -295,6 +317,8 @@ steps:
   automatic_shard: true
   timeout_in_minutes: 20
   device: h200_18gb
+  env:
+    VLLM_USE_RUST_FRONTEND: "0"
   source_file_dependencies:
   - csrc/
   - vllm/entrypoints/openai/
